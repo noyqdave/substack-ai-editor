@@ -24,7 +24,7 @@ async function requestSnapshot() {
     if (msg.includes("Receiving end does not exist")) {
       await chrome.scripting.executeScript({
         target: { tabId },
-        files: ["content_script.js"]
+        files: ["src/content_script.js"]
       });
 
       const res2 = await sendGetSnapshot(tabId);

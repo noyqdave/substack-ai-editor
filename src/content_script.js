@@ -24,20 +24,49 @@ function findBodyText() {
 }
 
 function extractBlocks() {
-  const pm = document.querySelector(".ProseMirror");
-  if (!pm) return [];
 
-  const nodes = pm.querySelectorAll("h1,h2,h3,p,li,blockquote");
+const pm = document.querySelector(".ProseMirror");
+if (!pm) return [];
+
+const pm = document.querySelector(".ProseMirror");
+if (pm && !pm.id) pm.id = "pm";
+
   const blocks = [];
-  nodes.forEach((el, idx) => {
+  const children = Array.from(pm.children); // only top-level blocks
+
+  children.forEach((el, idx) => {
+    const type = el.tagName.toLowerCase();
+
+    // Keep common block types; skip toolbars/widgets/etc.
+    if (!["p", "h1", "h2", "h3", "blockquote", "ul", "ol"].includes(type)) return;
+
+    // For lists, capture each li as its own block (top-level list items)
+    if (type === "ul" || type === "ol") {
+      const items = Array.from(el.querySelectorAll(":scope > li"));
+      items.forEach((li, liIdx) => {
+        const text = (li.innerText || "").trim();
+        if (!text) return;
+        blocks.push({
+          id: `b${idx}_li${liIdx}`,
+          type: "li",
+          text,
+          domPath: `#pm > ${type}:nth-child(${idx + 1}) > li:nth-child(${liIdx + 1})`
+        });
+      });
+      return;
+    }
+
     const text = (el.innerText || "").trim();
     if (!text) return;
+
     blocks.push({
       id: `b${idx}`,
-      type: el.tagName.toLowerCase(),
-      text
+      type,
+      text,
+      domPath: `#pm > ${type}:nth-child(${idx + 1})`
     });
   });
+
   return blocks;
 }
 
@@ -54,5 +83,20 @@ function snapshotDraft() {
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type === "GET_DRAFT_SNAPSHOT") {
     sendResponse({ ok: true, snapshot: snapshotDraft() });
+    return;
+  }
+
+  if (msg?.type === "APPLY_BLOCK_TEXT") {
+    const { domPath, newText } = msg;
+    const el = document.querySelector(domPath);
+    if (!el) {
+      sendResponse({ ok: false, error: "Block not found for domPath: " + domPath });
+      return;
+    }
+
+    // MVP: replace text content
+    el.innerText = newText;
+
+    sendResponse({ ok: true });
   }
 });

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Substack AI Editor</title>
+
+    <!-- Optional: if you have sidepanel.css, keep this. If not, remove this line. -->
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+
+  <body>
+    <header style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <h2 style="margin:0;">Substack AI Editor</h2>
+      <button id="refresh" type="button">Refresh draft</button>
+    </header>
+
+    <hr />
+
+    <section>
+      <h3 style="margin:8px 0;">Draft snapshot</h3>
+      <pre id="snapshot" style="white-space:pre-wrap; border:1px solid #ddd; border-radius:8px; padding:8px; min-height:120px;">
+Click “Refresh draft” to capture the current Substack draft.
+      </pre>
+    </section>
+
+    <section>
+      <h3 style="margin:8px 0;">Edit request</h3>
+      <label for="instruction">What should the AI do?</label><br />
+      <textarea
+        id="instruction"
+        rows="4"
+        style="width:100%; box-sizing:border-box;"
+        placeholder="e.g., Tighten this section by ~20% and explain triangulation for beginners."
+      ></textarea>
+      <button id="run" type="button">Suggest edits</button>
+    </section>
+
+    <section>
+      <h3 style="margin:8px 0;">Suggested diff (MVP: plain text)</h3>
+      <pre id="suggestion" style="white-space:pre-wrap; border:1px solid #ddd; border-radius:8px; padding:8px; min-height:120px;"></pre>
+    </section>
+
+    <!-- IMPORTANT: load JS at the bottom so DOM elements exist -->
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

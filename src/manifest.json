@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Substack AI Editor",
+  "version": "0.1.0",
+  "description": "IDE-like AI editing panel for Substack drafts.",
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel", "tabs"],
+  "host_permissions": ["https://*.substack.com/*"],
+  "background": { "service_worker": "src/service_worker.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.substack.com/publish/*", "https://*.substack.com/publish/post/*"],
+      "js": ["src/content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": { "default_path": "src/sidepanel.html" },
+  "action": { "default_title": "Substack AI Editor" }
+}

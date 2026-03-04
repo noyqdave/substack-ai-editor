@@ -22,14 +22,10 @@ function findBodyText() {
 
   return editor?.innerText?.trim() || "";
 }
-
 function extractBlocks() {
-
-const pm = document.querySelector(".ProseMirror");
-if (!pm) return [];
-
-const pm = document.querySelector(".ProseMirror");
-if (pm && !pm.id) pm.id = "pm";
+  const pm = document.querySelector(".ProseMirror");
+  if (!pm) return [];
+  if (!pm.id) pm.id = "pm";
 
   const blocks = [];
   const children = Array.from(pm.children); // only top-level blocks

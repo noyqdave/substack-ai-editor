@@ -1,0 +1,28 @@
+{
+  "name": "substack-ai-editor",
+  "version": "1.0.0",
+  "description": "An MVP Chrome extension that adds an IDE-like side panel to Substack’s editor and can read the current draft (title + body + blocks) via a content script.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noyqdave/substack-ai-editor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/noyqdave/substack-ai-editor/issues"
+  },
+  "homepage": "https://github.com/noyqdave/substack-ai-editor#readme",
+  "devDependencies": {
+    "vitest": "^4.0.18"
+  }
+}
